@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Sign Up</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-box">
+    <img src="eduford_img/logo.png" alt="University Logo" class="logo" />
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Create Account</h2>
+    <input type="text" id="newUsername" placeholder="Choose Username" required />
+    <input type="password" id="newPassword" placeholder="Choose Password" required />
+    <button onclick="signup()">Sign Up</button>
+    <p class="error" id="error-msg"></p>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    function signup() {
+      const u = document.getElementById("newUsername").value.trim();
+      const p = document.getElementById("newPassword").value;
+
+      if (!u || !p) {
+        return document.getElementById("error-msg").textContent = "Please enter username & password.";
+      }
+
+      const users = JSON.parse(localStorage.getItem("users") || "{}");
+      if (users[u]) {
+        document.getElementById("error-msg").textContent = "Username already exists!";
+        return;
+      }
+
+      users[u] = p; // store in browser (demo only)
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Account created! Please log in.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
